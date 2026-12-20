@@ -41,4 +41,4 @@ The page is `docs/index.html` and `docs/score.js`, with no build step. Open `doc
 
 ## Repository
 
-`docs/` the demo site, PRD, evidence and survey · `docs/score.js` the scoring rules and the domain-check rules, used by the page and the tests · `tests/` scoring, domain parsing and fuzz tests · `tools/` the browser test of the built site · `.github/workflows/` tests, demo deploy, one retry of a failed deploy
+`brand/` the logo and the app icon · `docs/` the demo site, PRD, evidence and survey · `docs/score.js` the scoring rules and the domain-check rules, used by the page and the tests · `tests/` scoring, domain parsing and fuzz tests · `tools/` the browser test of the built site · `.github/workflows/` tests, demo deploy, one retry of a failed deploy
