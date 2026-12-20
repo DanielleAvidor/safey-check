@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E8EEE6">
+<meta name="description" content="בדיקת אבטחה לעסק קטן שבנה את האתר בעזרת AI: 13 שאלות, ציון מתוך 100 ורשימה של מה לתקן קודם, בעברית פשוטה. התשובות נשמרות רק בדפדפן שלכם.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Safey – בדיקת אבטחה לעסק קטן</title>
+<meta name="claude:search" content="שאלון אבטחה קצר לעסקים קטנים שבנו את האתר בעזרת כלי AI. עונים על 13 שאלות ומקבלים ציון מתוך 100, רשימת תיקונים לפי סדר עדיפות בשפה פשוטה, והשוואה לעסקים אמיתיים שענו על שאלון. מעוצב כדף נייר ירוק בהיר עם מד ציון עגול, כמו צ'קליסט אבטחה או בודק בריאות לעסק.">
+<style>
+  @font-face{font-family:"Open Sans";src:url(fonts/opensans.woff) format("woff");font-weight:400 800;font-display:swap}
+  @font-face{font-family:"Cardo";src:url(fonts/cardo-bold.woff) format("woff");font-weight:700;font-display:swap}
+  /* Same palette as Shomer, "ink on pressed-leaf paper": Leaf Paper · Sheet · Bottle Ink · Pine (the one action colour) · Oxblood · Bronze */
+  :root{
+    color-scheme:light;
+    --paper:#E8EEE6; --sheet:#FBFBF7; --ink:#16302A; --soft:#41564E; --dim:#52655D;
+    --line:#CBD6CB; --line-strong:#64776D; --pine:#1D4B41; --pine-d:#143630; --wash:#DCE5DA;
+    --red:#9E2320; --red-bg:#F8E9E5; --bronze:#76500A; --bronze-bg:#F7EDD2;
+    --serif:"Open Sans",system-ui,"Arial Hebrew",Arial,sans-serif; --sans:"Open Sans",system-ui,"Segoe UI","Arial Hebrew",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+    --shadow:0 1px 0 rgba(22,48,42,.06),0 10px 28px -14px rgba(22,48,42,.28);
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;background:var(--paper)}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 var(--sans);overflow-x:hidden}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+  [hidden]{display:none!important}
+  bdi,.ltr{unicode-bidi:isolate}
+  h2,h3{margin:0}
+
+  .top{border-bottom:1px solid var(--line)}
+  .top-in{max-width:1120px;margin:0 auto;padding:18px 20px 14px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand svg{width:38px;height:38px;flex:none}
+  .brand h1{font:800 36px/1 var(--serif);margin:0;color:var(--ink)}
+  .brand span{font-size:16px;color:var(--soft);border-inline-start:1.5px solid var(--line-strong);padding-inline-start:12px;line-height:1.3}
+  main{max-width:1120px;margin:0 auto;padding:28px 20px 40px}
+  section{margin-top:52px}
+  .badge-ex{display:inline-block;vertical-align:middle;margin-inline-start:8px;font:700 15px var(--sans);padding:3px 12px;border-radius:999px;border:1.5px solid #8A5A00;color:#8A5A00}
+  .hero{margin:0 0 26px}.hero h2{font:800 31px/1.25 var(--serif);margin:0 0 8px}.hero p{font-size:18px;line-height:1.55;color:var(--soft);margin:0;max-width:36em}
+  .trust{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:6px}.trust li{font-size:17px;padding-inline-start:26px;position:relative}
+  .trust li::before{content:"";position:absolute;inset-inline-start:3px;top:.42em;width:12px;height:6px;border-left:3px solid var(--pine);border-bottom:3px solid var(--pine);transform:rotate(-45deg)}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--sheet);color:var(--ink);font:700 17px/1.2 var(--sans);cursor:pointer;text-decoration:none;text-align:center}
+  .btn:hover{border-color:var(--pine);background:#fff}
+  .btn.primary{background:var(--pine);border-color:var(--pine);color:#fff;font-size:19px;padding:0 26px;box-shadow:0 3px 0 var(--pine-d)}
+  .btn.primary:hover{background:var(--pine-d)}
+  .btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pine-d)}
+  .card{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
+  .small{font-size:16px;color:var(--soft)}
+  h2.sec{font:800 28px/1.25 var(--serif);margin-bottom:6px}
+
+  /* layout: questions + result */
+  .check{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:900px){.check{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px 48px;align-items:start}.result-col{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;order:2}.input-col{order:1}}
+  .score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+  #dial{width:136px;height:136px;display:block}
+  #dial .trk{stroke:var(--wash)}#dial .val{stroke:var(--c,var(--pine));transition:stroke-dashoffset .5s ease}
+  .dnum{font:800 46px/1 var(--serif);fill:var(--ink)}.dof{font:600 14px var(--sans);fill:var(--soft)}
+  #verdict{font:800 24px/1.2 var(--serif);color:var(--c,var(--ink))}
+  #vsub{color:var(--soft);font-size:16px;margin-top:4px}
+  #after{margin-top:14px;padding:10px 14px;background:var(--wash);border-radius:12px;font-size:16px}
+  #after b{font:800 20px var(--serif);color:var(--pine-d)}
+  .lo{--c:var(--red)}.mid{--c:var(--bronze)}.hi{--c:var(--pine)}
+  .fixes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+  .fix{border:1px solid var(--line);border-radius:16px;background:#fff}
+  .fix.done{opacity:.6}
+  .fix summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;min-height:56px}
+  .fix summary::-webkit-details-marker{display:none}
+  .fix .n{font:800 22px/1 var(--serif);color:var(--pine);width:24px;text-align:center}
+  .fix .ft{display:block;font-weight:700;font-size:17px;line-height:1.35}
+  .fix .meta{display:block;font-size:15px;color:var(--soft)}
+  .fix .gain{font:800 18px/1 var(--serif);color:var(--pine);white-space:nowrap}
+  .fix .body{padding:2px 16px 16px;border-top:1px solid var(--line)}
+  .fix .body p{margin:10px 0 0;font-size:17px}
+  .fix .body b{display:block;font-size:15px;color:var(--soft);margin-top:12px}
+  .fix ol{margin:4px 0 0;padding-inline-start:22px;font-size:17px}
+  .fix li{margin-bottom:4px}
+  .donebtn{margin-top:14px;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--sheet);font-weight:700;cursor:pointer}
+  .fix.done .donebtn{background:var(--pine);border-color:var(--pine);color:#fff}
+  .flag{background:var(--red-bg);color:var(--red);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:16px;font-weight:600}
+  .allgood{padding:14px;border-radius:14px;background:var(--wash)}
+  #pill{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--pine);color:#fff;border:0;border-radius:999px;padding:0 20px;min-height:48px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5;cursor:pointer;white-space:nowrap}
+  @media(min-width:900px){#pill{display:none}}
+
+  .qhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  label.q,.qhead h2{font:800 28px/1.25 var(--serif)}
+  .q{padding:18px 0;border-top:1px solid var(--line)}
+  .q h3{font:700 19px/1.4 var(--sans)}
+  .q .h{font-size:16px;color:var(--soft)}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .opt{min-height:46px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--sheet);text-align:start;line-height:1.35;font-size:16px;cursor:pointer}
+  .opt:hover{border-color:var(--pine)}
+  .opt[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+  .grid2{display:grid;gap:4px;margin-top:10px}
+  .grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .seg{display:flex;gap:4px}
+  .seg .opt{min-height:44px;padding:4px 10px;font-size:15px;border-radius:10px}
+  .q .na{font-size:16px;color:var(--dim);margin-top:4px}
+  .q.dis h3{color:var(--dim)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+  .stat dd{margin:0;font:800 40px/1.05 var(--serif);color:var(--ink)}.stat dd small{font:600 16px var(--sans);color:var(--soft)}
+  .stat dt{font-size:16px;color:var(--soft);margin-top:6px}
+  .bench{display:grid;gap:12px;margin-top:22px}
+  .br{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8em;gap:14px;align-items:center}
+  .bar{height:28px;background:var(--wash);border-radius:8px;position:relative;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--pine);border-radius:8px}
+  .bar em{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;font-size:15px;color:#fff}
+  .bar em.out{color:var(--ink)}
+  .you{font-weight:700;font-size:15px}.you.y{color:var(--pine)}.you.n{color:var(--red)}.you.u{color:var(--bronze)}.you.x{color:var(--dim);font-weight:600}
+
+  .dform{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+  .dform input{flex:1 1 240px;min-height:54px;font:400 19px var(--sans);padding:10px 16px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--sheet);color:var(--ink);direction:ltr;text-align:left}
+  .dform input:focus{border-color:var(--pine);box-shadow:0 0 0 4px rgba(29,75,65,.16);outline:0}
+  .ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ex .btn{min-height:46px;font-size:16px}
+  .chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+  .ck{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid var(--line);border-top:4px solid var(--c,var(--line-strong))}
+  .ck .st{font:800 17px var(--sans);color:var(--c,var(--ink))}
+  .ck.pass{--c:var(--pine)}.ck.fail{--c:var(--red)}.ck.info{--c:var(--bronze)}
+  .ck div{font-size:16px}
+  .ck code{direction:ltr;display:block;text-align:left;font:13px/1.4 var(--mono);color:var(--soft);margin-top:6px;overflow-wrap:anywhere}
+  #dres h3{font:800 22px var(--serif);margin-top:16px}
+
+  .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+  .how h3{font:800 20px var(--serif);margin-bottom:6px}
+  .how ul{margin:0;padding-inline-start:20px;font-size:16.5px}.how li{margin-bottom:6px}
+  .foot-links{max-width:1120px;margin:0 auto;padding:18px 20px 70px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px;color:var(--soft)}
+  .foot-links a{color:var(--pine-d);text-underline-offset:3px}
+
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:520px){.hero h2{font-size:26px}.brand span{display:none}.score{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.grow{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr) auto}.br .bar{grid-column:1/-1;grid-row:2}.card{padding:16px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1D4B41"/><path d="M50 16 78 27v22c0 18-12 30-28 36-16-6-28-18-28-36V27z" fill="none" stroke="#E8EEE6" stroke-width="6" stroke-linejoin="round"/><path d="m37 50 9 9 18-19" fill="none" stroke="#E8EEE6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Safey</h1><span>בדיקת אבטחה לעסק קטן</span></div>
+</div></header>
+<main>
+  <div class="hero">
+    <h2>בניתם את האתר בעזרת AI? בדקו כמה הוא מוגן.</h2>
+    <p>13 שאלות קצרות, ציון מתוך 100, ורשימה של מה לתקן קודם, בעברית פשוטה. השאלות נכתבו מחדש אחרי שאלון שענו עליו 10 עסקים קטנים.</p>
+    <ul class="trust"><li>הציון מחושב בכללים קבועים: אותן תשובות, אותו ציון</li><li>התשובות נשמרות רק בדפדפן שלכם</li><li>בלי הרשמה, ובלי לסרוק או להיכנס לאתר שלכם</li></ul>
+    <div class="btns"><button class="btn primary" id="go" type="button">לבדוק את העסק שלי</button><button class="btn" id="demo" type="button">להציג את העסק לדוגמה</button></div>
+  </div>
+
+  <div class="check">
+    <div class="result-col" id="fixcol">
+      <div class="card" id="scorecard">
+        <div class="score">
+          <svg id="dial" viewBox="0 0 140 140" role="img" aria-labelledby="dnum">
+            <circle class="trk" cx="70" cy="70" r="58" fill="none" stroke-width="14"/>
+            <circle class="val" id="arc" cx="70" cy="70" r="58" fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="364.4" stroke-dashoffset="364.4"/>
+            <text class="dnum" id="dnum" x="70" y="78" text-anchor="middle">0</text>
+            <text class="dof" x="70" y="100" text-anchor="middle">מתוך 100</text>
+          </svg>
+          <div><div class="small" id="who"></div><div id="verdict"></div><div id="vsub"></div></div>
+        </div>
+        <div id="after"></div>
+        <div id="flags"></div>
+        <ol class="fixes" id="fixes" aria-label="מה לתקן קודם"></ol>
+      </div>
+    </div>
+    <div class="input-col" id="qs">
+      <div class="qhead"><h2>השאלון</h2><button class="btn" id="reset" type="button">להתחיל מאפס</button></div>
+      <div class="small" id="prog"></div>
+      <div id="qlist"></div>
+    </div>
+  </div>
+
+  <section id="survey" aria-labelledby="st">
+    <h2 class="sec" id="st">מה ענו 10 עסקים קטנים</h2>
+    <p class="small">משאלון שנשלח ב־15 וב־16 בדצמבר 2026. מספרים מצרפיים בלבד, בלי פרטים על מי ענה.</p>
+    <dl class="stats" id="statgrid"></dl>
+    <h3 style="font:800 22px var(--serif);margin-top:32px">אתם מול העסקים שענו</h3>
+    <div class="bench" id="bl"></div>
+  </section>
+
+  <section id="domain" aria-labelledby="dt" hidden>
+    <h2 class="sec" id="dt">בדיקה חיה של הדומיין</h2>
+    <p class="small">קוראת רשומות DNS ציבוריות, כמו שכל שרת מייל עושה: האם אפשר לשלוח מייל מזויף בשם העסק, והאם הדומיין מוגן. לא נכנסת לאתר ולא סורקת אותו. הכתובת שתקלידו נשלחת לשירות ה־DNS הציבורי של Cloudflare כדי לקרוא את הרשומות.</p>
+    <form class="dform" id="dform"><input id="dom" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.co.il" aria-label="כתובת האתר"><button class="btn primary" type="submit">לבדוק</button></form>
+    <div class="ex"><span class="small">לנסות:</span></div>
+    <div id="dres" aria-live="polite"></div>
+    <p class="small" id="dsrc"></p>
+  </section>
+
+  <section id="how" aria-labelledby="ht">
+    <h2 class="sec" id="ht">איך זה עובד</h2>
+    <div class="how">
+      <div class="card"><h3>הבעיה</h3><ul><li>אף אחד מ־10 העסקים שענו לא כתב תוכנית למקרה של פריצה.</li><li>7 לא הפעילו אימות דו־שלבי, או לא ידעו אם הוא מופעל.</li><li>4 ביקשו בעצמם רשימה פשוטה של מה לתקן קודם.</li></ul></div>
+      <div class="card"><h3>השיטה</h3><ul><li>11 נושאים, כל אחד עם משקל קבוע לפי הנזק האפשרי. יחד 100.</li><li>"לא בטוח" לא מקבל נקודות. התיקון הראשון שלו הוא לברר.</li><li>התיקונים מסודרים לפי כמה נקודות כל אחד מחזיר, עם זמן משוער.</li></ul></div>
+      <div class="card"><h3>מה זה לא בודק</h3><ul><li>לא סורק את האתר או את המאגר. הציון מבוסס על התשובות שלכם.</li><li>לא מחליף מומחה, בטח לא לאתר ששומר סיסמאות או כרטיסי אשראי.</li><li>לא בודק מה החוק דורש מכם.</li></ul></div>
+    </div>
+  </section>
+</main>
+<footer class="foot-links"><span>התשובות שלכם לא נשלחות לשום מקום</span><span id="repolinks" hidden><a href="https://github.com/DanielleAvidor/safey-check" target="_blank" rel="noopener">הקוד והבדיקות האוטומטיות</a> · <a href="https://github.com/DanielleAvidor/safey-check/blob/main/docs/PRD.md" target="_blank" rel="noopener">מסמך הדרישות</a> · <a href="https://github.com/DanielleAvidor/safey-check/blob/main/docs/EVIDENCE.md" target="_blank" rel="noopener">ראיות והגבלות</a></span></footer>
+<button id="pill" type="button"></button>
+<script src="score.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const onPages = /\.github\.io$/.test(location.hostname);
+
+// Aggregated answers of the 10 survey responses (15-16 Dec 2026); counts only, nothing that identifies a respondent.
+const STATS = [[0, 'עם תוכנית כתובה למקרה של פריצה או דליפה'], [7, 'בלי אימות דו־שלבי, או לא בטוחים אם יש'], [5, 'לא היו יודעים מה לעשות אם מחר יש אירוע'], [6, 'כתבו שבנו את האתר או האפליקציה עם Claude']];
+const BENCH = [
+  ['תוכנית כתובה לאירוע', 0, A => A.incident ? (A.incident === 'unk' ? 'u' : A.incident === 'written') : null],
+  ['אימות דו־שלבי על המייל העסקי', 3, A => A.tfa && A.tfa.email ? (A.tfa.email === 'y' ? true : A.tfa.email === 'u' ? 'u' : A.tfa.email === 'na' ? 'na' : false) : null],
+  ['יש גיבוי אוטומטי', 3, A => A.bkdata ? (A.bkdata === 'tested' || A.bkdata === 'untested' ? true : A.bkdata === 'unk' ? 'u' : false) : null],
+  ['כלל כמה זמן שומרים מידע', 2, A => A.retain ? A.retain === 'rule' : null],
+  ['לכל מנהל גישה משלו, בלי סיסמה משותפת', 9, A => A.admin ? (A.admin === 'unk' ? 'u' : A.admin !== 'shared') : null],
+  ['לא מקלידים כרטיס אשראי באתר עצמו', 10, A => A.pay ? A.pay !== 'own' : null],
+];
+const EXAMPLE = { build: 'ai', store: 'db', data: ['contact'], pay: 'wallet', admin: 'me', tfa: { email: 'y', code: 'n', host: 'u', pay: 'na', ai: 'n', social: 'y' }, ai: 'db', dbcheck: 'unk', bkcode: 'auto', bkdata: 'unk', retain: 'policy', incident: 'rough', detect: 'no' };
+const KEY = 'safey-check-v1';
+let S = { A: {}, done: {}, ex: true };
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function answered(q, A) { const v = A[q.id]; if (q.type === 'grid') return !!v && q.rows.every(r => v[r[0]]); if (q.type === 'many') return Array.isArray(v); return !!v; }
+const visible = A => Q.filter(q => !q.show || q.show(A));
+
+function renderQs() {
+  const A = S.A;
+  $('qlist').innerHTML = Q.map(q => {
+    const on = !q.show || q.show(A);
+    let body;
+    if (!on) body = '<div class="na">נשאלת רק כשהמידע על הלקוחות שמור במאגר נתונים בענן, או כשלא יודעים איפה הוא.</div>';
+    else if (q.type === 'grid') body = '<div class="grid2">' + q.rows.map(([r, l]) => '<div class="grow"><span>' + esc(l) + '</span><div class="seg" role="group" aria-label="' + esc(l) + '">' + q.o.map(([v, t]) => '<button type="button" class="opt" data-q="tfa" data-r="' + r + '" data-v="' + v + '" aria-pressed="' + ((A.tfa || {})[r] === v) + '">' + esc(t) + '</button>').join('') + '</div></div>').join('') + '</div>';
+    else body = '<div class="opts" role="group" aria-label="' + esc(q.t) + '">' + q.o.map(([v, t]) => { const p = q.type === 'many' ? (A[q.id] || []).includes(v) : A[q.id] === v; return '<button type="button" class="opt" data-q="' + q.id + '" data-v="' + v + '" aria-pressed="' + p + '">' + esc(t) + '</button>'; }).join('') + (q.type === 'many' ? '<button type="button" class="opt" data-q="' + q.id + '" data-v="__none" aria-pressed="' + (Array.isArray(A[q.id]) && !A[q.id].length) + '">אף אחד מאלה</button>' : '') + '</div>';
+    return '<div class="q' + (on ? '' : ' dis') + '" id="q-' + q.id + '"><h3>' + esc(q.t) + '</h3>' + (q.h && on ? '<div class="h">' + esc(q.h) + '</div>' : '') + body + '</div>';
+  }).join('');
+  const vis = visible(A), n = vis.filter(q => answered(q, A)).length;
+  $('prog').textContent = (S.ex ? 'עסק לדוגמה: סטודיו ליוגה עם הזמנת שיעורים, נבנה עם כלי AI. ' : '') + 'ענית על ' + n + ' מתוך ' + vis.length + ' שאלות.';
+}
+
+const VERD = [[90, 'מצוין', 'הבסיס מכוסה. כדאי לעבור על השאלון שוב בעוד כמה חודשים.', 'hi'], [70, 'מצב טוב', 'נשארו כמה תיקונים קטנים.', 'hi'], [40, 'יש מה לחזק', 'כמה תיקונים של ערב אחד יעשו הבדל גדול.', 'mid'], [0, 'צריך טיפול', 'כדאי להתחיל מהתיקון הראשון ברשימה, עוד השבוע.', 'lo']];
+function renderScore() {
+  const r = score(S.A), tot = Math.round(r.total);
+  const doneGain = r.fixes.filter(f => S.done[f.k]).reduce((s, f) => s + f.gain, 0);
+  const open = r.fixes.filter(f => !S.done[f.k]), top3 = open.slice(0, 3);
+  const t3 = Math.round(Math.min(100, r.total + doneGain + top3.reduce((s, f) => s + f.gain, 0)));
+  const vis = visible(S.A), n = vis.filter(q => answered(q, S.A)).length, v = VERD.find(x => tot >= x[0]);
+  $('scorecard').className = 'card ' + (n ? v[3] : '');
+  $('arc').setAttribute('stroke-dashoffset', (364.4 * (1 - tot / 100)).toFixed(1));
+  $('dnum').textContent = tot;
+  $('who').textContent = S.ex ? 'עסק לדוגמה' : 'העסק שלכם';
+  $('verdict').textContent = !n ? 'עוד לא עניתם' : n < vis.length ? 'עוד ' + (vis.length - n) + ' שאלות לציון מלא' : v[1];
+  $('vsub').textContent = n < vis.length ? 'שאלה שלא נענתה לא מקבלת נקודות.' : v[2];
+  const mins = top3.reduce((s, f) => s + f.time, 0);
+  $('after').innerHTML = top3.length ? 'עם ' + (top3.length === 1 ? 'התיקון הבא' : top3.length + ' התיקונים הבאים') + ', בערך ' + mins + ' דקות עבודה: <b>' + t3 + '</b>' : 'אין תיקונים פתוחים.';
+  $('pill').textContent = 'ציון ' + tot + ' · מה לתקן';
+  $('flags').innerHTML = r.flags.map(f => '<div class="flag">' + esc(f) + '</div>').join('');
+  $('fixes').innerHTML = r.fixes.length ? r.fixes.map((f, i) => '<li class="fix' + (S.done[f.k] ? ' done' : '') + '"><details' + (i === 0 && !S.done[f.k] ? ' open' : '') + '><summary><span class="n">' + (i + 1) + '</span><span><span class="ft">' + esc(f.t) + '</span><span class="meta">בערך ' + f.time + ' דקות</span></span><span class="gain" dir="ltr">+' + Math.round(f.gain) + '</span></summary><div class="body"><p>' + esc(f.what) + '</p><b>למה זה חשוב</b><p style="margin-top:2px">' + esc(f.why) + '</p><b>איך עושים את זה</b><ol>' + f.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol><button type="button" class="donebtn" data-done="' + f.k + '" aria-pressed="' + !!S.done[f.k] + '">' + (S.done[f.k] ? 'עשיתי את זה' : 'לסמן שעשיתי') + '</button></div></details></li>').join('') : '<li class="allgood">אין מה לתקן לפי התשובות. כדאי לעבור על השאלון שוב בעוד כמה חודשים.</li>';
+  $('bl').innerHTML = BENCH.map(([l, c, f]) => { const y = f(S.A), pct = c * 10, out = pct < 35;
+    const [cls, txt] = y === true ? ['y', 'אצלכם: כן'] : y === false ? ['n', 'אצלכם: לא'] : y === 'u' ? ['u', 'אצלכם: לא בטוח'] : y === 'na' ? ['x', 'לא רלוונטי לכם'] : ['x', 'עוד לא עניתם'];
+    return '<div class="br"><span>' + esc(l) + '</span><div class="bar" role="img" aria-label="' + c + ' מתוך 10 עסקים"><i style="width:' + pct + '%"></i><em class="' + (out ? 'out' : '') + '"' + (out ? ' style="inset-inline-start:calc(' + pct + '% + 10px)"' : '') + '>' + c + ' מתוך 10</em></div><span class="you ' + cls + '">' + txt + '</span></div>'; }).join('');
+}
+function render() { renderQs(); renderScore(); save(); }
+
+$('statgrid').innerHTML = STATS.map(([n, t]) => '<div class="stat card"><dd>' + n + ' <small>מתוך 10</small></dd><dt>' + esc(t) + '</dt></div>').join('');
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.q) {
+    const q = b.dataset.q, v = b.dataset.v, A = S.A;
+    S.ex = false;
+    if (q === 'tfa') { A.tfa = { ...(A.tfa || {}) }; if (A.tfa[b.dataset.r] === v) delete A.tfa[b.dataset.r]; else A.tfa[b.dataset.r] = v; }
+    else if (Q.find(x => x.id === q).type === 'many') { if (v === '__none') A[q] = Array.isArray(A[q]) && !A[q].length ? undefined : []; else { const s = new Set(A[q] || []); s.has(v) ? s.delete(v) : s.add(v); A[q] = [...s]; } }
+    else A[q] = A[q] === v ? undefined : v;
+    const y = scrollY; render(); scrollTo(0, y);
+    const el = document.querySelector('[data-q="' + q + '"][data-v="' + v + '"]' + (b.dataset.r ? '[data-r="' + b.dataset.r + '"]' : '')); if (el) el.focus({ preventScroll: true });
+  } else if (b.dataset.done) { S.done[b.dataset.done] = !S.done[b.dataset.done]; renderScore(); save(); }
+});
+$('go').onclick = () => { S = { A: {}, done: {}, ex: false }; render(); $('qs').scrollIntoView({ behavior: 'smooth' }); };
+$('reset').onclick = () => { S = { A: {}, done: {}, ex: false }; render(); };
+$('demo').onclick = () => { S = { A: JSON.parse(JSON.stringify(EXAMPLE)), done: {}, ex: true }; render(); };
+$('pill').onclick = () => $('fixcol').scrollIntoView({ behavior: 'smooth' });
+if (onPages) $('repolinks').hidden = false;
+
+// ---- Live domain check: public DNS-over-HTTPS. Shown on the public site; elsewhere only if the page can reach it. ----
+const DOH = ['https://cloudflare-dns.com/dns-query', 'https://dns.google/resolve'];
+let doh = DOH[0];
+async function q(name, type) {
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+  try { const r = await fetch(doh + '?name=' + encodeURIComponent(name) + '&type=' + type + '&do=1', { headers: { accept: 'application/dns-json' }, signal: ctl.signal }); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); } finally { clearTimeout(tm); }
+}
+async function lookup(dom) {
+  const names = [[dom, 'A'], [dom, 'MX'], [dom, 'TXT'], ['_dmarc.' + dom, 'TXT'], [dom, 'CAA'], ...DKIM_SELECTORS.map(s => [s + '._domainkey.' + dom, 'TXT'])];
+  for (let i = 0; i < DOH.length; i++) { try { return await Promise.all(names.map(([n, t]) => q(n, t))); } catch (e) { if (i === DOH.length - 1) throw e; doh = DOH[i + 1]; } }
+}
+async function check(raw) {
+  const dom = normDomain(raw);
+  if (!dom) { $('dres').innerHTML = '<p class="small">כדאי להקליד כתובת כמו example.co.il</p>'; $('dsrc').textContent = ''; return; }
+  $('dres').innerHTML = '<p class="small">בודקת את <bdi>' + esc(dom) + '</bdi>…</p>'; $('dsrc').textContent = '';
+  try {
+    const [a, mx, txt, dmarc, caa, ...dkim] = await lookup(dom);
+    if (a.Status === 3) { $('dres').innerHTML = '<p class="small">הדומיין <bdi>' + esc(dom) + '</bdi> לא קיים ב־DNS.</p>'; return; }
+    const out = domainChecks({ a, mx, txt, dmarc, caa, dkim }), pass = out.filter(x => x[0] === 'pass').length;
+    $('dres').innerHTML = '<h3><bdi>' + esc(dom) + '</bdi>: ' + pass + ' מתוך ' + out.length + ' בדיקות עברו</h3><div class="chk">' + out.map(([c, h, d, raw]) => '<div class="ck ' + c + '"><div class="st">' + esc(h) + '</div><div>' + esc(d) + '</div>' + (raw ? '<code>' + esc(raw.slice(0, 160)) + '</code>' : '') + '</div>').join('') + '</div>';
+    $('dsrc').textContent = 'מקור: רשומות DNS ציבוריות דרך ' + (doh.includes('google') ? 'Google Public DNS' : 'Cloudflare') + ', נבדק עכשיו.';
+  } catch (e) { $('dres').innerHTML = '<p class="small">הבדיקה לא הצליחה כרגע. אפשר לנסות שוב בעוד רגע.</p>'; }
+}
+function showDomain() {
+  $('domain').hidden = false;
+  const ex = document.querySelector('#domain .ex');
+  ['github.com', 'wix.com', 'gov.il'].forEach(d => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = d; b.onclick = () => { $('dom').value = d; check(d); }; ex.appendChild(b); });
+  $('dform').onsubmit = e => { e.preventDefault(); check($('dom').value); };
+}
+if (onPages) showDomain();
+else (async () => { for (const u of DOH) { try { doh = u; const j = await q('example.com', 'A'); if (j && j.Status === 0) { showDomain(); return; } } catch (e) {} } })();
+
+// ---- boot: answers come back from this browser only ----
+function start(d) {
+  let st = d && d.A ? d : null;
+  if (!st) try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  S = st && st.A ? { A: st.A, done: st.done || {}, ex: !!st.ex } : { A: JSON.parse(JSON.stringify(EXAMPLE)), done: {}, ex: true };
+  render();
+}
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

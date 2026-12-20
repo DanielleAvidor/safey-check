@@ -1,0 +1,6 @@
+{
+  "name": "safey-check-tools",
+  "private": true,
+  "description": "Browser test of the built site. Pinned by package-lock.json; CI runs npm ci.",
+  "dependencies": { "playwright": "1.49.1" }
+}

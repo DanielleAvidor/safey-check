@@ -1,0 +1,17 @@
+name: Tests
+
+# Runs on every push: the scoring rules, the domain-check parsing and the fuzz tests (node:test, no dependencies).
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Scoring, domain check and fuzz tests
+        run: node --version && npm test
